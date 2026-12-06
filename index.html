@@ -92,10 +92,10 @@
           <svg class="logo-egg"><use href="#i-egg"/></svg>
           <span class="logo-ted">Ted</span><span class="logo-yolk">Yolk</span>
         </h1>
-        <form class="search" id="homeSearch" role="search">
+        <form class="search" id="homeSearch" role="search" action="https://www.google.com/search" method="get" target="_self">
           <svg class="search-ico"><use href="#i-search"/></svg>
-          <input id="homeQuery" type="search" placeholder="Search up a game" autocomplete="off" aria-label="Search games">
-          <button class="search-go" aria-label="Search"><svg><use href="#i-arrow"/></svg></button>
+          <input id="homeQuery" name="q" type="search" placeholder="Search the web with Google" autocomplete="off" aria-label="Search Google" required>
+          <button class="search-go" type="submit" aria-label="Search Google"><svg><use href="#i-arrow"/></svg></button>
         </form>
         <div class="quick">
           <button class="qb" data-go="games" aria-label="Games"><svg><use href="#i-game"/></svg></button>
