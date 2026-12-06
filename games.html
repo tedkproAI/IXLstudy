@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>TedYolk Games</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--line:#283653;--text:#f4f6fb;--muted:#aab5cb;--accent:#ffb41f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#1c2b4c 0,#0b1020 55%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:36px 0 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}.top a{color:var(--muted);text-decoration:none}.top a:hover{color:var(--text)}
+h1{margin:0;font-size:clamp(2rem,5vw,3.5rem);line-height:1.1}p{color:var(--muted)}.intro{margin:10px 0 24px}
+.search{display:flex;gap:10px;margin:20px 0 26px}.search input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#10182b;color:var(--text);font:inherit;outline:none}.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ffb41f28}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.card{padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#19243b,#11192b);min-height:128px;display:flex;flex-direction:column;justify-content:space-between}.card h2{font-size:1.1rem;margin:0 0 16px}.card a{align-self:flex-start;color:#17130a;background:var(--accent);padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:750}.card a:hover{filter:brightness(1.08)}.privacy{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:.9rem}.empty{padding:24px;text-align:center;color:var(--muted)}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><a href="index.html">← TedYolk Home</a><span>27 games</span></header>
+<h1>Game Library</h1>
+<p class="intro">Find a game and open it right here.</p>
+<label class="search"><input id="filter" type="search" placeholder="Search games…" aria-label="Search games" autocomplete="off"></label>
+<section class="grid" id="grid" aria-label="Games">
+<article class="card" data-title="basket battle"><h2>Basket Battle</h2><a href="games/basket-battle.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="bank robbery 2"><h2>Bank Robbery 2</h2><a href="games/bank-robbery-2.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="among us"><h2>Among Us</h2><a href="games/among-us.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="amaze"><h2>Amaze</h2><a href="games/amaze.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="angry birds 2"><h2>Angry Birds 2</h2><a href="games/angry-birds-2.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="aquapark.io"><h2>Aquapark.io</h2><a href="games/aquapark-io.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="backrooms"><h2>Backrooms</h2><a href="games/backrooms.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="-3"><h2>-3</h2><a href="games/minus-3.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="3d bowling"><h2>3D Bowling</h2><a href="games/3d-bowling.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="basket bros"><h2>Basket Bros</h2><a href="games/basket-bros.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="antonblast 64"><h2>Antonblast 64</h2><a href="games/antonblast-64.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="alien hominid"><h2>Alien Hominid</h2><a href="games/alien-hominid.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="8 ball classic"><h2>8 Ball Classic</h2><a href="games/8-ball-classic.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="1v1.lol"><h2>1v1.lol</h2><a href="games/1v1-lol.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="1 on 1 soccer"><h2>1 on 1 Soccer</h2><a href="games/1-on-1-soccer.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="a bite at freddy's"><h2>A Bite at Freddy's</h2><a href="games/a-bite-at-freddys.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="fnaf world refreshed"><h2>FNAF World Refreshed</h2><a href="games/fnaf-world-refreshed.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="five nights at candy's 2"><h2>Five Nights at Candy's 2</h2><a href="games/five-nights-at-candys-2.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="five nights at candy's"><h2>Five Nights at Candy's</h2><a href="games/five-nights-at-candys.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="evolving bombs 3d"><h2>Evolving Bombs 3D</h2><a href="games/evolving-bombs-3d.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="death run 3d"><h2>Death Run 3D</h2><a href="games/death-run-3d.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="crush cars 3d"><h2>Crush Cars 3D</h2><a href="games/crush-cars-3d.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="12 mini battles"><h2>12 Mini Battles</h2><a href="games/12-mini-battles.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="a small world cup"><h2>A Small World Cup</h2><a href="games/a-small-world-cup.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="a game about feeding a black hole"><h2>A Game About Feeding a Black Hole</h2><a href="games/a-game-about-feeding-a-blackhole.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="a difficult game about climbing"><h2>A Difficult Game About Climbing</h2><a href="games/a-difficult-game-about-climbing.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+<article class="card" data-title="a dance of fire and ice"><h2>A Dance of Fire and Ice</h2><a href="games/a-dance-of-fire-and-ice.html">Play in this tab <span aria-hidden="true">→</span></a></article>
+</section>
+<p class="empty" id="empty" hidden>No games match that search.</p>
+<p class="privacy">Known analytics, advertising, and push-notification scripts were removed from the supplied game pages. Some games still load gameplay files from outside hosts to run; those hosts receive ordinary connection information, and their remote files could not be checked here.</p>
+</main>
+<script>
+const filter=document.querySelector("#filter"),cards=[...document.querySelectorAll(".card")],empty=document.querySelector("#empty");
+filter.addEventListener("input",()=>{const q=filter.value.trim().toLocaleLowerCase();let visible=0;for(const card of cards){const show=card.dataset.title.includes(q);card.hidden=!show;if(show)visible++;}empty.hidden=visible!==0;});
+</script>
+</body>
+</html>

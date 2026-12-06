@@ -1,1 +1,0 @@
-# IXLstudy

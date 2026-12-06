@@ -8,10 +8,8 @@
 <meta name="description" content="TedYolk: games, apps, movies and music in one place.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='17' rx='11' ry='13' fill='%23fff8ec'/%3E%3Ccircle cx='16' cy='19' r='6' fill='%23ffb41f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>.game-library-link{display:inline-flex;align-items:center;margin:14px auto 0;padding:10px 16px;border-radius:12px;background:#ffb41f;color:#17130a;font:700 15px system-ui,sans-serif;text-decoration:none}.game-library-link:hover{filter:brightness(1.08)}</style>
 </head>
 <body>
 
@@ -69,7 +67,7 @@
     </a>
     <nav class="rail-nav">
       <button class="rb" data-go="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
-      <button class="rb" data-go="games"><svg><use href="#i-game"/></svg><span>Games</span></button>
+      <a class="rb" href="games.html"><svg><use href="#i-game"/></svg><span>Games</span></a>
       <button class="rb" data-go="apps"><svg><use href="#i-apps"/></svg><span>Apps</span></button>
       <button class="rb" data-go="movies"><svg><use href="#i-film"/></svg><span>Movies</span></button>
       <button class="rb" data-go="music"><svg><use href="#i-music"/></svg><span>Music</span></button>
@@ -97,8 +95,9 @@
           <input id="homeQuery" name="q" type="search" placeholder="Search the web with Google" autocomplete="off" aria-label="Search Google" required>
           <button class="search-go" type="submit" aria-label="Search Google"><svg><use href="#i-arrow"/></svg></button>
         </form>
+        <a class="game-library-link" href="games.html">Browse the game library →</a>
         <div class="quick">
-          <button class="qb" data-go="games" aria-label="Games"><svg><use href="#i-game"/></svg></button>
+          <a class="qb" href="games.html" aria-label="Games"><svg><use href="#i-game"/></svg></a>
           <button class="qb" data-go="music" aria-label="Music"><svg><use href="#i-music"/></svg></button>
           <button class="qb" data-go="ai" aria-label="Yolk AI"><svg><use href="#i-bot"/></svg></button>
           <button class="qb" data-go="movies" aria-label="Movies"><svg><use href="#i-film"/></svg></button>
