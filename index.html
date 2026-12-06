@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TedYolk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="TedYolk: games, apps, movies and music in one place.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='17' rx='11' ry='13' fill='%23fff8ec'/%3E%3Ccircle cx='16' cy='19' r='6' fill='%23ffb41f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Icon set: every icon on the page is a <use href="#i-name"> from here -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="18" cy="13.5" r=".6"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 3v18M16.5 3v18M3 8h4.5M3 12h18M3 16h4.5M16.5 8H21M16.5 16H21"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 13v1.5M15 13v1.5M2 13v3M22 13v3"/><circle cx="12" cy="3.5" r="1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a.8.8 0 0 0 1.2.7l12-7.5a.8.8 0 0 0 0-1.4l-12-7.5A.8.8 0 0 0 7 4.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5M18 8v12M15 17l3 3 3-3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 4l4 16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.6 4.5 2.5 6.4 7 7-4.5.6-6.4 2.5-7 7-.6-4.5-2.5-6.4-7-7 4.5-.6 6.4-2.5 7-7z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5v14L8 12zM6 5v14"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5v14l10-7zM18 5v14"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 7.5 8 12 8zM12 8s1.5-5 4-4.5S16.5 8 12 8z"/></symbol>
+    <symbol id="i-egg" viewBox="0 0 32 32"><path d="M16 3C10 3 5 12 5 19a11 11 0 0 0 22 0C27 12 22 3 16 3z" fill="var(--egg)" stroke="none"/><circle cx="16" cy="19.5" r="6" fill="var(--yolk)" stroke="none"/><circle cx="14" cy="17.5" r="1.8" fill="#fff" opacity=".7" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="sunset" aria-hidden="true">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 610 140 520 260 560 420 430 560 520 700 400 820 470 960 360 1120 480 1260 410 1420 500 1600 440V900H0z" fill="#5d6aa8" opacity=".55"/>
+    <path d="M0 690 180 600 330 650 480 540 640 640 800 520 980 620 1130 540 1300 630 1460 570 1600 620V900H0z" fill="#3a4a92"/>
+    <path d="M0 780 220 700 400 750 560 670 760 760 940 680 1120 760 1300 700 1460 760 1600 720V900H0z" fill="#1f2c6e"/>
+  </svg>
+</div>
+
+<div class="app" id="app">
+  <aside class="rail" id="rail" aria-label="Main">
+    <a class="brand" href="#home" aria-label="TedYolk home">
+      <svg class="brand-egg"><use href="#i-egg"/></svg>
+      <span class="brand-word">Ted<b>Yolk</b></span>
+    </a>
+    <nav class="rail-nav">
+      <button class="rb" data-go="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
+      <button class="rb" data-go="games"><svg><use href="#i-game"/></svg><span>Games</span></button>
+      <button class="rb" data-go="apps"><svg><use href="#i-apps"/></svg><span>Apps</span></button>
+      <button class="rb" data-go="movies"><svg><use href="#i-film"/></svg><span>Movies</span></button>
+      <button class="rb" data-go="music"><svg><use href="#i-music"/></svg><span>Music</span></button>
+      <button class="rb" data-go="ai"><svg><use href="#i-bot"/></svg><span>Yolk AI</span></button>
+    </nav>
+    <div class="rail-foot">
+      <button class="rb" data-go="profile"><svg><use href="#i-user"/></svg><span>Profile</span></button>
+      <button class="rb" data-go="prefs"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
+      <button class="rb rail-toggle" id="railToggle" aria-label="Expand menu"><svg><use href="#i-chev"/></svg><span>Collapse</span></button>
+    </div>
+  </aside>
+
+  <main class="view">
+
+    <!-- HOME -->
+    <section class="page" id="home" data-page>
+      <div class="hero">
+        <p class="hero-date" id="heroDate">Saturday, December 6th · 7:00 PM</p>
+        <h1 class="logo">
+          <svg class="logo-egg"><use href="#i-egg"/></svg>
+          <span class="logo-ted">Ted</span><span class="logo-yolk">Yolk</span>
+        </h1>
+        <form class="search" id="homeSearch" role="search">
+          <svg class="search-ico"><use href="#i-search"/></svg>
+          <input id="homeQuery" type="search" placeholder="Search up a game" autocomplete="off" aria-label="Search games">
+          <button class="search-go" aria-label="Search"><svg><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="quick">
+          <button class="qb" data-go="games" aria-label="Games"><svg><use href="#i-game"/></svg></button>
+          <button class="qb" data-go="music" aria-label="Music"><svg><use href="#i-music"/></svg></button>
+          <button class="qb" data-go="ai" aria-label="Yolk AI"><svg><use href="#i-bot"/></svg></button>
+          <button class="qb" data-go="movies" aria-label="Movies"><svg><use href="#i-film"/></svg></button>
+          <span class="quick-sep"></span>
+          <button class="qb" data-go="apps" aria-label="Apps"><svg><use href="#i-apps"/></svg></button>
+          <button class="qb" id="homeRandom" aria-label="Random game"><svg><use href="#i-shuffle"/></svg></button>
+          <button class="qb" data-go="prefs" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+          <button class="qb qb-dash" data-go="apps" aria-label="More"><svg><use href="#i-plus"/></svg></button>
+        </div>
+        <div class="jump" id="jump">
+          <p class="eyebrow">Jump back in</p>
+          <div class="jump-row" id="jumpRow"></div>
+        </div>
+      </div>
+      <p class="credit">Site made by Ted &lt;3</p>
+    </section>
+
+    <!-- GAMES -->
+    <section class="page" id="games" data-page hidden>
+      <div class="feature" id="feature"></div>
+      <div class="lib-head">
+        <div>
+          <h2 class="h-page">Games</h2>
+          <p class="count" id="gameCount">48 of 48</p>
+        </div>
+        <div class="lib-tools">
+          <label class="field">
+            <svg><use href="#i-search"/></svg>
+            <input id="gameSearch" type="search" placeholder="Search games" autocomplete="off">
+          </label>
+          <button class="tool" id="gameRandom"><svg><use href="#i-shuffle"/></svg>Random</button>
+          <button class="tool" id="gameSort"><svg><use href="#i-sort"/></svg><span id="sortLabel">A-Z</span></button>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="all" role="tab"><svg><use href="#i-game"/></svg>All <i id="nAll">48</i></button>
+        <button class="tab" data-tab="fav" role="tab"><svg><use href="#i-star"/></svg>Favorites <i id="nFav">0</i></button>
+        <button class="tab" data-tab="recent" role="tab"><svg><use href="#i-clock"/></svg>Recent <i id="nRecent">0</i></button>
+      </div>
+      <div class="ggrid" id="gameGrid"></div>
+      <p class="empty" id="gameEmpty" hidden>No games match that. Try another word.</p>
+    </section>
+
+    <!-- APPS -->
+    <section class="page" id="apps" data-page hidden>
+      <div class="lib-head">
+        <div>
+          <h2 class="h-page">Apps</h2>
+          <p class="count" id="appCount">18 apps</p>
+        </div>
+        <div class="lib-tools">
+          <label class="field">
+            <svg><use href="#i-search"/></svg>
+            <input id="appSearch" type="search" placeholder="Search apps" autocomplete="off">
+          </label>
+        </div>
+      </div>
+      <div class="agrid" id="appGrid"></div>
+    </section>
+
+    <!-- MOVIES -->
+    <section class="page page-full" id="movies" data-page hidden>
+      <div class="mhero" id="mhero">
+        <div class="mhero-art" id="mheroArt"></div>
+        <header class="mbar">
+          <svg class="mbar-logo"><use href="#i-egg"/></svg>
+          <nav class="mtabs">
+            <button class="mtab on"><svg><use href="#i-home"/></svg>Home</button>
+            <button class="mtab">Movies</button>
+            <button class="mtab">Shows</button>
+            <button class="mtab">My List</button>
+            <button class="mtab icon" aria-label="Search movies"><svg><use href="#i-search"/></svg></button>
+            <button class="mtab icon" data-go="prefs" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+          </nav>
+        </header>
+        <div class="mhero-copy">
+          <h2 class="mtitle" id="mTitle">STARFALL</h2>
+          <p class="mmeta"><span id="mYear">2026</span><span class="dot"></span><span id="mGenre">Science Fiction</span></p>
+          <p class="mdesc" id="mDesc"></p>
+          <div class="mbtns">
+            <button class="btn-play"><svg><use href="#i-play"/></svg>Play</button>
+            <div class="btn-pair">
+              <button aria-label="Add to My List"><svg><use href="#i-plus"/></svg></button>
+              <button aria-label="More info"><svg><use href="#i-info"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="mdots" id="mDots"></div>
+      </div>
+      <div class="rows">
+        <h3 class="h-row">Browse by Genre</h3>
+        <div class="genres" id="genres"></div>
+        <h3 class="h-row">Trending Movies <svg><use href="#i-chev"/></svg></h3>
+        <div class="posters" id="trendMovies"></div>
+        <h3 class="h-row">Popular Shows <svg><use href="#i-chev"/></svg></h3>
+        <div class="posters" id="trendShows"></div>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section class="page page-full" id="music" data-page hidden>
+      <div class="music">
+        <aside class="mside">
+          <h2 class="h-page">Music</h2>
+          <label class="field wide">
+            <svg><use href="#i-search"/></svg>
+            <input id="songSearch" type="search" placeholder="Search songs" autocomplete="off">
+          </label>
+          <button class="mlink on"><svg><use href="#i-compass"/></svg>Browse</button>
+          <button class="mlink"><svg><use href="#i-library"/></svg>Library</button>
+          <div class="mside-head">
+            <b>Your Library</b>
+            <button class="create"><svg><use href="#i-plus"/></svg>Create</button>
+          </div>
+          <div class="plist">
+            <span class="plist-art"><svg><use href="#i-heart"/></svg></span>
+            <span><b>Liked Songs</b><small id="likedCount">Playlist, 0 songs</small></span>
+          </div>
+        </aside>
+        <div class="mmain">
+          <div class="mrow-head"><h3 class="h-row">Trending songs</h3><button class="showall">Show all</button></div>
+          <div class="carousel">
+            <button class="car-btn l" data-scroll="songs" data-dir="-1" aria-label="Scroll left"><svg><use href="#i-chev-l"/></svg></button>
+            <div class="songs" id="songs"></div>
+            <button class="car-btn r" data-scroll="songs" data-dir="1" aria-label="Scroll right"><svg><use href="#i-chev"/></svg></button>
+          </div>
+          <div class="mrow-head"><h3 class="h-row">Popular artists</h3><button class="showall">Show all</button></div>
+          <div class="artists" id="artists"></div>
+          <div class="mrow-head"><h3 class="h-row">Popular albums and singles</h3><button class="showall">Show all</button></div>
+          <div class="songs wrap" id="albums"></div>
+        </div>
+      </div>
+      <div class="nowbar" id="nowbar">
+        <div class="now-song"><span class="now-art" id="nowArt"></span><span><b id="nowTitle">Pick a song</b><small id="nowArtist">TedYolk Music</small></span><button class="now-like" id="nowLike" aria-label="Like song"><svg><use href="#i-heart"/></svg></button></div>
+        <div class="now-ctrl">
+          <button aria-label="Previous"><svg><use href="#i-prev"/></svg></button>
+          <button class="now-play" id="nowPlay" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+          <button aria-label="Next"><svg><use href="#i-next"/></svg></button>
+        </div>
+        <div class="now-bar"><span id="nowFill"></span></div>
+      </div>
+    </section>
+
+    <!-- YOLK AI -->
+    <section class="page" id="ai" data-page hidden>
+      <div class="chat">
+        <div class="chat-head">
+          <span class="chat-badge"><svg><use href="#i-sparkle"/></svg></span>
+          <div><h2 class="h-page">Yolk AI</h2><p class="count">Ask about homework, games or anything else.</p></div>
+        </div>
+        <div class="chat-log" id="chatLog"></div>
+        <form class="chat-box" id="chatForm">
+          <input id="chatInput" placeholder="Message Yolk AI" autocomplete="off" aria-label="Message">
+          <button aria-label="Send"><svg><use href="#i-send"/></svg></button>
+        </form>
+        <p class="chat-note">Design preview. Connect an AI service to make replies real.</p>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="profile" data-page hidden>
+      <div class="panel profile">
+        <span class="avatar">T</span>
+        <div>
+          <h2 class="h-page">Ted</h2>
+          <p class="count">Member since December 2026</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><small>Total played time</small><b id="statTime">0m</b></div>
+        <div class="panel stat"><small>Favorite games</small><b id="statFav">0</b></div>
+        <div class="panel stat"><small>Games played</small><b id="statPlayed">0</b></div>
+        <div class="panel stat"><small>Liked songs</small><b id="statLiked">0</b></div>
+      </div>
+      <h3 class="h-row">Played history</h3>
+      <div class="panel history" id="history"><p class="empty">No history yet. Play a game and it shows up here.</p></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="prefs" data-page hidden>
+      <h2 class="h-page">Settings</h2>
+      <p class="count">Saved in this browser.</p>
+      <div class="panel set">
+        <h3>Look</h3>
+        <div class="looks">
+          <button class="look" data-look="space"><span class="look-pv space"></span>Space</button>
+          <button class="look" data-look="sunset"><span class="look-pv sunset"></span>Sunset</button>
+          <button class="look" data-look="ink"><span class="look-pv ink"></span>Ink</button>
+        </div>
+      </div>
+      <div class="panel set">
+        <h3>Accent colour</h3>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="panel set">
+        <h3>Effects</h3>
+        <label class="switch"><input type="checkbox" id="optStars" checked><span></span>Moving stars</label>
+        <label class="switch"><input type="checkbox" id="optRail"><span></span>Always show menu labels</label>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Game player -->
+<div class="player" id="player" hidden>
+  <div class="player-box" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <div class="player-top">
+      <span class="player-art" id="playerArt"></span>
+      <div><h3 id="playerTitle">Game</h3><small id="playerTag">Arcade</small></div>
+      <button class="tool" id="playerFav"><svg><use href="#i-star"/></svg><span>Favorite</span></button>
+      <button class="icon-btn" id="playerFull" aria-label="Full screen"><svg><use href="#i-expand"/></svg></button>
+      <button class="icon-btn" id="playerClose" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-msg">
+        <svg><use href="#i-game"/></svg>
+        <b>Your game loads here</b>
+        <small>Put the game file in <code>games/</code> and add its path in <code>app.js</code>.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
